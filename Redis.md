@@ -1,4 +1,3 @@
-### Redis
-
-# Memory Management
+# Redis
+#### Memory Management
 
