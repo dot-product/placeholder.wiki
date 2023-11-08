@@ -1,5 +1,6 @@
-Not able to open any of office links when i connect to vpn over my wifi, same vpn connection works when i switch to mobile data. One whole day worked on mobile data and faced many issues with office calls, this issue started randomly. 
-### Issue
+Not able to open any of office links when i connect to vpn over my wifi, same vpn connection works when i switch to mobile data. This issue started randomly
+
+### Reason
 We use DHCP and get routes and ns configs from vpn server when we connect to office vpn  and resolv.conf is in stub mode( it is managed by systemd-resolvd)
 
 ```
@@ -14,7 +15,7 @@ DNSSEC=allow-downgrade```.
 ### Sol
 One way to make this work is by setting ```DNSSEC``` to ```"false"``` in ```/etc/systemd/resolved.conf.d/dnssec.conf```
 
-I use nixos so need to make below changes on my nix code
+I use nixos so need to make below changes to my nix code
 ```
 services.resolved = {
 	enable = true;
@@ -27,6 +28,7 @@ sudo nixos-rebuild switch --flake './mynix/nixos#venky'
 
 
 ```
+Even systemd-resolvd advices to disable dnssec [nixpkgs : systemd-resolved](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/resolved.nix#L68)
 
 ***
 ### Dig+
