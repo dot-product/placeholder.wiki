@@ -3,13 +3,13 @@
 
 #### Architecture
 
-**Server**
+#### Server
 
 **Server Restart & Persistency**
 
 - It creates memory map file before it restarts
 
-**Client**
+#### Client
 
 - client is aware of all server ips
 - store keys using consistent hash based method
