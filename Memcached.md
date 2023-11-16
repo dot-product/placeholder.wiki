@@ -5,6 +5,9 @@
 
 **Server**
 
+**Server Restart & Persistency**
+
+- It creates memory map file before it restarts
 
 **Client**
 
@@ -14,6 +17,3 @@
 - put(key) path
 
 
-**Server Restart & Persistency**
-
-- It creates memory map file before it restarts
