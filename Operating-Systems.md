@@ -81,8 +81,7 @@ for(;;){
 
 ```
 
-**Hard Drive**
-Allocate a large file in the underlying OS\
+**Hard Drive** Allocate a large file in the underlying OS\
 **VbA Display** Draw in underlying OS window\
 **Keyboard** Hosts keyboard\
 **Clock** Use Hosts clock
