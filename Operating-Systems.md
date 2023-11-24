@@ -86,4 +86,46 @@ for(;;){
 **Keyboard** Hosts keyboard\
 **Clock** Use Hosts clock
 
+### 4.1 Shell
 
+It is user program, gives command line interface(CLI) for multiple capabilities 
+```
+list directory 
+ls
+redirection
+ls > output
+pipe
+ls | wc -l 
+```   
+Terminal Vs Shell ??\
+How does shell works?\
+Lets say we want to list directory content?
+shell ----> fork()----> exec(/bin/ls)
+
+fork()
+```
+return 0 to the child 
+child pid to the parent
+copies user memory
+copies kernel data structures
+stdin : 0
+stdout : 1
+stderr : 2
+child inherits stdin & stdout,stderr
+
+parent process run wait() & go in waiting state till the process finish
+
+```
+can wait() works on future child process && finished child process?? Yes
+
+**Implementing Pipeline ls| wc -l**
+It uses pipes kernel feature\
+```
+shell --> pipe--> fork() ---> close(0) ---> close(pipe write fd) --> dup(0,pipe read fd) --> exec("wc -l")
+              --> fork() ---> close(1) --->close(pipe read fd) --> dup(1, pipe write fd) --> exec("/bin/ls")   
+
+```
+
+### 4.2 OS organization
+
+ 
