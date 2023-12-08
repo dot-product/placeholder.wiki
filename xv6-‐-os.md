@@ -1,0 +1,22 @@
+### Operating System Interface
+
+- OS abstract system hardware and provide interface to apps to interact with different subsystems
+- running program, called process, has memory containing instructions, data, and a stack. 
+- Processes use system call(syscall) to use kernel functionality
+- user space vs kernel space
+- kenel uses hardware protection provided by different CPUs, to run its code privileged mode. 
+- Different kernel features : process & memory management, file descriptors, pipes and file system management
+
+---
+
+### Process and Memory
+
+- Process ( instructions, data and stack ) and per-process state private to kernel
+- Kernel allocates PID ,process identifier, to each process
+- fork() is used to create new process & exec() is used to load process file
+- why fork() and exec() are not combined in single syscall?
+
+
+### I/O and File Descriptors 
+
+- 
