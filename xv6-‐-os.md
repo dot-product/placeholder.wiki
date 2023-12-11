@@ -19,4 +19,17 @@
 
 ### I/O and File Descriptors 
 
-- 
+- A file descriptor is a small integer representing a kernel-managed object that a process may read from or write to
+- per-process table
+- 0 : standard input, 1 : standard output, 2 : standard error
+- close system call releases a file descriptor, making it free for reuse by a future open, pipe, or dup system call
+- it is helpful to keep fork and exec 
+
+
+
+
+
+
+
+
+
