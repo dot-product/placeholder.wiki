@@ -23,7 +23,20 @@
 - per-process table
 - 0 : standard input, 1 : standard output, 2 : standard error
 - close system call releases a file descriptor, making it free for reuse by a future open, pipe, or dup system call
-- it is helpful to keep fork and exec 
+- A newly allocated file descriptor is always the lowest numbered unused descriptor of the current process. 
+- it is helpful to keep fork and exec , shell has a chance to redirect the child's I/O without disturbing the I/O setup of the main shell
+
+
+**Pipes**
+
+- A pipe is a small kernel buffer exposed to processes as a pair of file descriptors, one for reading & one for writing
+- pipe vs tmp files : pipes automatically clean themselves, pipes can pass arbitrarily long streams of data , pipes allow for parallel execution of pipeline stages, while the file approach requires the first program to finish before the second starts.
+
+
+
+**File System**
+
+
 
 
 
