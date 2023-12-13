@@ -1,0 +1,2 @@
+- CD tool for kubernetes
+- Built based on gitops principles
