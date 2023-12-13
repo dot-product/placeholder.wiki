@@ -36,10 +36,20 @@
 
 **File System**
 
+- why sudo escalation does not work with cd??
+- The Unix system call interface has been standardized through the Portable Operating System Interface(POSIX) standard. 
+
+
+---
+
+### OS organizations
+
+- Monolithic kernel : If all the os code runs in privileged mode then that kernel is called monolithic
+- Micro Kernel : Some of the OS code runs in user mode as servers, app connect to these server processes to interact with OS. This way of organizing OS is called Micro Kernel architecture.
 
 
 
-
+**Process Overview**
 
 
 
