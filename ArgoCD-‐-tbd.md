@@ -1,2 +1,2 @@
-- CD tool for kubernetes
-- Built based on gitops principles
+- It is based on gitops principles
+- It is Continuous Delivery Tool for Kubernetes
