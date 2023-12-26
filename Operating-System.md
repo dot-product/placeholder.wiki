@@ -11,16 +11,29 @@ example
 ```
 write(fd,"hello",s)
 ```
-syscall --> TRAP --> trasp-dispatch --> load appropriate kernel code \
+
+```mermaid
+graph TD;
+
+    syscall --> TRAP
+    TRAP --> trasp-dispatch 
+    trasp-dispatch -->  kernel_code 
+
+```
 since TRAP is assembly code how does syscall executes TRAP??
 
 ```
 printf("hello world")
 
 ```
-printf --> std c lib --> syscall lib --> switch to kernel mode\
 
+```mermaid
+graph TD
+      printf --> std_c_lib 
+      std_c_lib --> syscall_lib 
+      syscall_lib --> kernel_mode
 
+```
 
 ### Emulators
 
