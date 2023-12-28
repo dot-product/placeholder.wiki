@@ -11,13 +11,18 @@ https://nixos.org/manual/nix/stable/introduction
 * nix flake - experimenta feature of nix package manager. it simplify usability and improve reproducibility of Nix installations.
 * colmena - Stateless NixOS deployment tool modeled after NixOps and morph, it is a thin wrapper over Nix commands like nix-instantiate and nix-copy-closure and supports parallel deployment. 
 
+---
 ### How Nix works??
 
+NixOS thesis : https://edolstra.github.io/pubs/phd-thesis.pdf
 
+https://news.ycombinator.com/item?id=23253664
 
-
+---
 ### What are nix flakes?
 
+---
 ### colmena - nix build tool
 
+---
 ### Nix Language
