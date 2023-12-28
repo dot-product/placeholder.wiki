@@ -4,3 +4,5 @@
 * NixOS
 * nixpkgs
 * nix command
+* nix flake
+* colmena
