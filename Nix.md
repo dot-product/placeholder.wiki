@@ -1,4 +1,6 @@
-https://nixos.org/manual/nix/stable/introduction
+https://nixos.org/manual/nix/stable/introduction \
+https://nixos.wiki/wiki/Nix_Ecosystem \
+https://determinate.systems/#blog
 
 ---
 ### Terminology
@@ -14,12 +16,16 @@ https://nixos.org/manual/nix/stable/introduction
 ---
 ### How Nix works??
 
-NixOS thesis : https://edolstra.github.io/pubs/phd-thesis.pdf
-
+NixOS thesis : https://edolstra.github.io/pubs/phd-thesis.pdf \
 https://news.ycombinator.com/item?id=23253664
+
+nix develop
 
 ---
 ### What are nix flakes?
+
+- flake reference
+- flake output
 
 ---
 ### colmena - nix build tool
