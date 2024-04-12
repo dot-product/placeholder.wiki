@@ -53,4 +53,21 @@ errors: No known data errors
 
 
 ```
+### ZFS Read Amplification
+
+zfs recordzie 1M	read 1MiB file
+```
+dd bs=4KiB	256x
+dd bs=8KiB	128 x
+dd bs=16KiB	64 x
+dd bs=32KiB	32 x
+dd bs=64KiB	16 x
+dd bs=128KiB	8 x
+dd bs=1024KiB	1 x
+
+```
+ 1M recordsize and a 1M file, also means that every part of that file read, will fetch 1M.
+So if you ask to fetch a file in 4K portions, those are seperate requests. It will basically fetch 1M for every 4K part-of-file requested.
+
+
 
