@@ -15,6 +15,19 @@ https://openzfs.org/wiki/Documentation/Read_Write_Lecture
 ![Screenshot_20240412_100137](https://github.com/dot-product/placeholder/assets/26038478/1d9a2c61-96f1-49bb-bf58-d190ddad6454)
 
 
+
+### SPA - Storage Pool Allocator
+
+- responsible managing disks
+- storage block allocations
+- ZIO (ZFS I/O Scheduler)
+- VDEV/RAIDZ
+
+
+
+
+
+
 ### ZFS admin Pointers
 
 - zdb  -bb to get block statistics
