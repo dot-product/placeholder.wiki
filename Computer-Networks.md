@@ -11,7 +11,201 @@
 |Data link && Physical | Ethernet | Switch, Hub,Repeater,NIC | Frames | 48-bit MAC|
 
 
-MTU(Maximum Transmisison Unit) it is 1500 bytes by default in Ethernet
-Path MTU : smallest MTU of any data link that packets traverse between the hosts
+**MTU**
+- Maximum Transmisison Unit
+- it is 1500 bytes by default in Ethernet
+- Path MTU : smallest MTU of any data link that packets traverse between the hosts
+- How to identify path MTU in linux ?
 
-How to identify path MTU in linux ?
+---
+### Protocol Dependency Tree
+![WhatsApp Image 2024-07-29 at 11 23 11 AM](https://github.com/user-attachments/assets/4e470031-e7f6-4d8c-9d3a-9a6be649411f)
+
+---
+### Network Layer
+
+It provide two services to its top layer
+* Networking
+* Routing
+
+Provides unreliable, connection less datagram delivery service
+
+* Unreliable : no guarantee that an IP datagram successfully gets to its dst
+* Connectionless : does not maintain any state about successive datagrams
+* IP ( Internet protoal) is the protocol used at network layer
+
+
+**IP Packet Header**
+
+![WhatsApp Image 2024-07-29 at 11 34 28 AM](https://github.com/user-attachments/assets/2f28db23-a5b0-4f7c-ab55-01517110b8b2)
+
+**Networking** 
+
+* Every host is part of some network ( collection of connected devices )
+* Internet is called network of networks
+* Ip protocol divides 32-bit ip address into two parts 
+
+
+Network ID | Host ID
+-- | --
+
+* Based on Number of bits assigned to network id, ip address are assigned in-to below classes
+
+**IP address Classes**
+
+| Class | Address Range         | Default Subnet Mask       | Purpose                                      |
+|-------|-----------------------|---------------------------|----------------------------------------------|
+| A     | 1.0.0.0 - 126.0.0.0   | 255.0.0.0                 | Large networks (up to 16 million hosts)      |
+| B     | 128.0.0.0 - 191.255.0.0| 255.255.0.0               | Medium-sized networks (up to 65,000 hosts)   |
+| C     | 192.0.0.0 - 223.255.255.0| 255.255.255.0         | Small networks (up to 254 hosts)             |
+| D     | 224.0.0.0 - 239.255.255.255| N/A                  | Multicast groups                             |
+| E     | 240.0.0.0 - 255.255.255.255| N/A                  | Experimental; reserved for future use        |
+
+
+
+**Private IP addresses**
+```
+10.0. 0.0/8        IP addresses: 10.0. 0.0 – 10.255. 255.255.
+172.16. 0.0/12     IP addresses: 172.16. 0.0 – 172.31. 255.255.
+192.168. 0.0/16    IP addresses: 192.168. 0.0 – 192.168. 255.255.
+```
+
+**Routing**
+
+**Fragmentation**
+ 
+---
+### ARP( Address Resolution Protocol)
+
+It is used to convert ip address to data-link layer address ( usually 48-bit MAC address )
+
+
+**How ARP works**
+* ARP send ethernet frame called - ARP request broadcast
+```yaml
+Frame:
+    - Destination MAC Address: FF:FF:FF:FF:FF:FF (Broadcast)
+    - Source MAC Address: 00:0A:95:9D:68:16 (Host A MAC Address)
+    - EtherType: 0x0806 (ARP)
+
+ARP Request:
+    - Hardware Type: Ethernet (1)
+    - Protocol Type: IPv4 (0x0800)
+    - Hardware Address Length: 6
+    - Protocol Address Length: 4
+    - Opcode: Request (1)
+    - Sender MAC Address: 00:0A:95:9D:68:16 (Host A MAC Address)
+    - Sender IP Address: 192.168.1.1 (Host A IP Address)
+    - Target MAC Address: 00:00:00:00:00:00 (Unknown)
+    - Target IP Address: 192.168.1.2 (Host B IP Address)
+
+
+```
+* All hosts in the broadcast domain reply with interface ( IP - MAC ) address
+```yaml
+Frame:
+    - Destination MAC Address: 00:0A:95:9D:68:16 (Host A MAC Address)
+    - Source MAC Address: 00:0C:29:68:22:43 (Host B MAC Address)
+    - EtherType: 0x0806 (ARP)
+
+ARP Response:
+    - Hardware Type: Ethernet (1)
+    - Protocol Type: IPv4 (0x0800)
+    - Hardware Address Length: 6
+    - Protocol Address Length: 4
+    - Opcode: Reply (2)
+    - Sender MAC Address: 00:0C:29:68:22:43 (Host B MAC Address)
+    - Sender IP Address: 192.168.1.2 (Host B IP Address)
+    - Target MAC Address: 00:0A:95:9D:68:16 (Host A MAC Address)
+    - Target IP Address: 192.168.1.1 (Host A IP Address)
+
+```
+* Sender keeps this data in its ARP table ( ARP cache )
+* How to check arp entries
+
+
+**What happens when you run ftp bsdi command to connect to ftp server on bsdi?**
+
+* ftp  → gethostbyname() → DNS resolver
+* gethostbyname() looks for ip address in /et/hosts first after that it launches dns resolver
+* Use TCP to establish connection (src_ip,src_port) —> (dst_ip,dst_port)
+* Routing happens at Network layer
+* If the dst_ip is in local subnet , packet is directly send to dst_host
+* If not, it is sent to Gateway
+* At Gateway router, ARP is used to convert dst_ip to MAC and ethernet frame is sent to dst host.
+
+```bash
+[venky@nixos:~/openvpn]$ arp
+Address                  HWtype  HWaddress           Flags Mask            Iface
+192.168.1.3              ether   bc:c7:46:c1:bc:a6   C                     wlp0s20f3
+_gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s20f3
+
+
+
+```
+
+---
+### ICMP ( Internet Control Message Protocol )
+
+- It is usually part of internet layer of (TCP/IP) stack
+- ICMP message is encapsulated in IP datagram
+- ICMP message type && code are used by different programs
+
+| Type | Code | Description                                      |
+|------|------|--------------------------------------------------|
+| 0    | 0    | Echo Reply (ping response)                       |
+| 3    | 0    | Destination Unreachable: Network Unreachable     |
+| 3    | 1    | Destination Unreachable: Host Unreachable        |
+| 3    | 2    | Destination Unreachable: Protocol Unreachable    |
+| 3    | 3    | Destination Unreachable: Port Unreachable        |
+| 3    | 4    | Destination Unreachable: Fragmentation Needed    |
+| 3    | 5    | Destination Unreachable: Source Route Failed     |
+| 3    | 6    | Destination Unreachable: Destination Network Unknown |
+| 3    | 7    | Destination Unreachable: Destination Host Unknown|
+| 3    | 8    | Destination Unreachable: Source Host Isolated    |
+| 3    | 9    | Destination Unreachable: Communication with Destination Network Administratively Prohibited |
+| 3    | 10   | Destination Unreachable: Communication with Destination Host Administratively Prohibited   |
+| 3    | 11   | Destination Unreachable: Network Unreachable for ToS |
+| 3    | 12   | Destination Unreachable: Host Unreachable for ToS |
+| 3    | 13   | Destination Unreachable: Communication Administratively Prohibited |
+| 5    | 0    | Redirect: Redirect Datagram for the Network      |
+| 5    | 1    | Redirect: Redirect Datagram for the Host         |
+| 5    | 2    | Redirect: Redirect Datagram for the ToS and Network |
+| 5    | 3    | Redirect: Redirect Datagram for the ToS and Host |
+| 8    | 0    | Echo Request (ping request)                      |
+| 9    | 0    | Router Advertisement                             |
+| 10   | 0    | Router Solicitation                              |
+| 11   | 0    | Time Exceeded: TTL Expired in Transit            |
+| 11   | 1    | Time Exceeded: Fragment Reassembly Time Exceeded |
+| 12   | 0    | Parameter Problem: Pointer Indicates the Error   |
+| 12   | 1    | Parameter Problem: Missing a Required Option     |
+| 12   | 2    | Parameter Problem: Bad Length                    |
+| 13   | 0    | Timestamp Request                                |
+| 14   | 0    | Timestamp Reply                                  |
+| 15   | 0    | Information Request                              |
+| 16   | 0    | Information Reply                                |
+| 17   | 0    | Address Mask Request                             |
+| 18   | 0    | Address Mask Reply                               |
+| 30   | 0    | Traceroute                                       |
+
+
+---
+### Ping
+
+- Sends : ICMP echo request message
+<pre>
+0                   1                   2                   3  
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1  
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|     8 (Type)  |     0 (Code)  |          Checksum             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       1234 (Identifier)       |       1 (Sequence Number)     |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       Data (e.g., "ping test message")                         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+</pre>
+- Receives : ICMP echo reply message
+
+
+
