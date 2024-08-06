@@ -219,4 +219,45 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 | Sequence Number| 16          | Sequence number to match requests and replies           |
 | Data           | Variable    | Optional data sent with the request                     |
 
+---
+## traceroute
 
+- traceroute lets us to see the route that ip address follow from src to dst
+- uses ICMP && TTL field in the IP datagram
+  - TTL is 8-bit field
+  - default recommended is 64, ping uses 255
+  - also used as hop counter
+  - its purpose is to prevent datagram from ending up in infinite loops
+  - when route receives packets with TTL 0, it send back the IMCP " Time Exceeded" message
+
+### how it works
+By incrementally increasing the TTL value and recording the response times from intermediate routers, traceroute provides a map of the path taken by packets to reach a specified destination, helping in network diagnostics and troubleshooting.
+
+```
+traceroute to example.com (93.184.216.34), 30 hops max, 60 byte packets
+ 1  192.168.1.1 (192.168.1.1)  1.123 ms  0.913 ms  1.045 ms
+ 2  10.0.0.1 (10.0.0.1)  2.345 ms  2.214 ms  2.167 ms
+ 3  172.16.0.1 (172.16.0.1)  10.234 ms  10.212 ms  10.145 ms
+ 4  93.184.216.34 (93.184.216.34)  15.345 ms  15.214 ms  15.167 ms
+
+```
+1. Initiation:
+
+* Traceroute sends a sequence of Internet Control Message Protocol (ICMP) Echo Request packets (used by Windows) or User Datagram Protocol (UDP) packets (used by Unix-based systems) towards the destination IP address. Each packet is sent with a progressively increasing Time-To-Live (TTL) value.
+2. TTL Value:
+
+* The TTL field in an IP packet specifies the maximum number of hops (routers) the packet can pass through before being discarded. Each router that forwards the packet decrements the TTL by one. When the TTL reaches zero, the packet is discarded, and the router sends an ICMP "Time Exceeded" message back to the source.
+3. Incremental TTL:
+
+* Traceroute starts by sending packets with a TTL of 1. The first router decrements the TTL, finds it to be zero, discards the packet, and sends back an ICMP Time Exceeded message.
+* Traceroute records the time it took to receive the ICMP message and the IP address of the router that sent it.
+* Traceroute then sends packets with a TTL of 2. The first router decrements the TTL to 1, forwards the packet to the next router, which decrements the TTL to zero, discards the packet, and sends back an ICMP Time Exceeded message.
+* This process repeats, with the TTL value incrementing by one each time, until the packets reach the destination or a maximum TTL value is reached.
+3. Destination Reached:
+
+* When a packet finally reaches its destination, the destination host sends back an ICMP Echo Reply (for ICMP packets) or a "Port Unreachable" message (for UDP packets), indicating that the destination has been reached.
+4. Results:
+  - Traceroute records the round-trip time for each hop along the path to the destination. It typically sends three packets per TTL value, showing the average time taken for each hop.
+  - The output shows a list of routers (hops) the packet traverses, along with the time it takes for each hop.
+
+  
