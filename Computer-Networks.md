@@ -261,4 +261,138 @@ traceroute to example.com (93.184.216.34), 30 hops max, 60 byte packets
   - The output shows a list of routers (hops) the packet traverses, along with the time it takes for each hop.
 
 ---
+# TCP ( Transmission Control Protocol )
+
+- TCP provides three services to application layer
+   - **connection oriented**
+      - Applications using TCP must establish a TCP connection with each other before they can exchange data.
+   - **reliable**
+      - app data is broken into TCP segments and encapsulated in IP.
+      - TCP sender maintains a timer, waits for ack from other end, if ack is not received in time, the segment is re-transmitted.
+      - TCP receiver sends ack when it receives segment
+      - TCP maintains a checksum on its header and data. The purpose of the checksum is to detect any modification of data in transit and discard at receiver end if the segment is corrupted.
+      - TCP works over IP, so any out of order packets need to be ordered at receiver end( this is done using seq numbers )
+      - TCP also provides flow control, each end of TCP connection has finite amount of buffer space. receiver allows the sender to send as much data as the receiver has buffers for.
+      - TCP also avoids duplicate data 
+   - **byte stream**
+      - all data exchanged is considered as stream of 8-bit bytes
+      - TCP does not interpret the contents of the bytes at all
+      - TCP has no idea if the data bytes being exchanged are binary data, ASCII characters, EBCDIC characters
+   
+
+### TCP Header
+
+```yaml
+
+- IP datagram
+  - 20-bytes IP Header
+  - TCP Segment
+    - 20-bytes TCP header
+    - TCP data
+```
+```diff
+0                   1                   2                   3
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|          Source Port          |       Destination Port        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        Sequence Number                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Acknowledgment Number                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  Data |Res|NS | CWR|ECE|URG|ACK|PSH|RST|SYN|FIN|   Window     |
+| Offset|   |   |    |   |   |   |   |   |   |   |    Size       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       Checksum                |    Urgent Pointer             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Options                    |    Padding    |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|                       Data (Variable Length)                  |
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+
+```
+**TCP Header Format**
+1. Source Port (16 bits): The port number of the sender.
+2. Destination Port (16 bits): The port number of the receiver.
+3. Sequence Number (32 bits): Used to ensure data arrives in order. This field specifies the sequence number of the first byte in the segment.
+4. Acknowledgment Number (32 bits): If the ACK flag is set, this field contains the value of the next sequence number that the sender of the segment is expecting to receive.
+5. Data Offset (4 bits): Specifies the size of the TCP header in 32-bit words. It indicates where the data begins.
+6. Reserved (3 bits): Reserved for future use and should be set to zero.
+7. Flags (9 bits): Control flags for managing the state of the connection. The flags are:
+```
+NS (1 bit): ECN-nonce - concealment protection.
+CWR (1 bit): Congestion Window Reduced flag.
+ECE (1 bit): ECN-Echo flag.
+URG (1 bit): Urgent pointer field significant.
+ACK (1 bit): Acknowledgment field significant.
+PSH (1 bit): Push function.
+RST (1 bit): Reset the connection.
+SYN (1 bit): Synchronize sequence numbers.
+FIN (1 bit): No more data from the sender.
+```
+8. Window Size (16 bits): Specifies the size of the sender's receive window (buffer space available).
+9. Checksum (16 bits): Used for error-checking the header and data.
+10. Urgent Pointer (16 bits): If the URG flag is set, this 16-bit field is an offset from the sequence number indicating the last urgent data byte.
+11. Options (variable, typically 0-40 bytes): Optional additional fields for various purposes such as timestamping, window scaling, etc.
+12. Padding (variable): Added to ensure that the header ends on a 32-bit boundary.
+
+### TCP Connection state diagram
+
+- TCP connection is 4-tuple  ( src_ip, src_port, dst_ip, dst_port )
+- port is 16 bit number
+
+```mermaid
+stateDiagram
+    [*] --> CLOSED
+    CLOSED --> LISTEN : Passive Open
+    CLOSED --> SYN_SENT : Active Open
+    LISTEN --> SYN_RCVD : rcv SYN
+    LISTEN --> CLOSED : Close
+    SYN_RCVD --> FIN_WAIT_1 : Close
+    SYN_RCVD --> ESTABLISHED : snd ACK
+    SYN_SENT --> SYN_RCVD : rcv SYN, snd SYN/ACK
+    SYN_SENT --> ESTABLISHED : rcv SYN/ACK, snd ACK
+    ESTABLISHED --> FIN_WAIT_1 : Close
+    ESTABLISHED --> CLOSE_WAIT : rcv FIN
+    FIN_WAIT_1 --> CLOSING : rcv FIN
+    FIN_WAIT_1 --> FIN_WAIT_2 : rcv ACK
+    FIN_WAIT_1 --> TIME_WAIT : rcv FIN, snd ACK
+    CLOSING --> TIME_WAIT : rcv ACK
+    FIN_WAIT_2 --> TIME_WAIT : rcv FIN
+    CLOSE_WAIT --> LAST_ACK : Close
+    LAST_ACK --> CLOSED : rcv ACK
+    TIME_WAIT --> CLOSED : Timeout
+```
+
+**TCP 3-way handshake**
+
+- SYN (segement 1)
+   - client send SYN message with initial seq number( ISN ) with window size and MSS ( Maximum Segment Size )
+- SYN_ACK ( segment 2)
+   - Server responds with its own SYN segment containing its ISN. 
+   - it also acknowledges the client ISN by incrementing it by 1
+   - SYN consumes one sequence number
+- ACK (segment 3)
+  - The client must acknowledge this SYN from the server by ACKing the server's ISN plus 1
+
+
+
+**Connection Termination Protocol**
+
+- It takes 4 segments to terminate the connection
+- FIN
+  - client sends FIN
+- ACK
+  - server send ACK for client FIN  by incrementing client FIN ISN
+- FIN
+  - server sends FIN 
+- ACK
+ - client send ACK for server FIN by incrementing server FIN ISN
+
+
+
+
 
