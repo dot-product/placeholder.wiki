@@ -73,6 +73,8 @@ Network ID | Host ID
 **Routing**
 
 **Fragmentation**
+
+**CIDR ( Classless Inter Domain Routing )**
  
 ---
 ### ARP( Address Resolution Protocol)
@@ -207,5 +209,14 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 </pre>
 - Receives : ICMP echo reply message
 
+
+| Field Name     | Size (bits) | Description                                             |
+| -------------- | ----------- | ------------------------------------------------------- |
+| Type           | 8           | Type of message (0 for Echo Reply)                      |
+| Code           | 8           | Code (0 for Echo Reply)                                 |
+| Checksum       | 16          | Error-checking data calculated from the ICMP header and data |
+| Identifier     | 16          | Identifier to match requests and replies                |
+| Sequence Number| 16          | Sequence number to match requests and replies           |
+| Data           | Variable    | Optional data sent with the request                     |
 
 
