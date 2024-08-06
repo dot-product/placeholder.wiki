@@ -1,4 +1,4 @@
-### TCP/IP protocol stack
+# TCP/IP protocol stack
 
 * It is 4 layer system
 * Each layer has its own functionality
@@ -11,18 +11,18 @@
 |Data link && Physical | Ethernet | Switch, Hub,Repeater,NIC | Frames | 48-bit MAC|
 
 
-**MTU**
+### MTU
 - Maximum Transmisison Unit
 - it is 1500 bytes by default in Ethernet
 - Path MTU : smallest MTU of any data link that packets traverse between the hosts
 - How to identify path MTU in linux ?
 
 ---
-### Protocol Dependency Tree
+# Protocol Dependency Tree
 ![WhatsApp Image 2024-07-29 at 11 23 11 AM](https://github.com/user-attachments/assets/4e470031-e7f6-4d8c-9d3a-9a6be649411f)
 
 ---
-### Network Layer
+# Network Layer
 
 It provide two services to its top layer
 * Networking
@@ -35,11 +35,11 @@ Provides unreliable, connection less datagram delivery service
 * IP ( Internet protoal) is the protocol used at network layer
 
 
-**IP Packet Header**
+### IP Packet Header
 
 ![WhatsApp Image 2024-07-29 at 11 34 28 AM](https://github.com/user-attachments/assets/2f28db23-a5b0-4f7c-ab55-01517110b8b2)
 
-**Networking** 
+### Networking 
 
 * Every host is part of some network ( collection of connected devices )
 * Internet is called network of networks
@@ -70,19 +70,19 @@ Network ID | Host ID
 192.168. 0.0/16    IP addresses: 192.168. 0.0 – 192.168. 255.255.
 ```
 
-**Routing**
+### Routing
 
-**Fragmentation**
+### Fragmentation
 
-**CIDR ( Classless Inter Domain Routing )**
+### CIDR ( Classless Inter Domain Routing )
  
 ---
-### ARP( Address Resolution Protocol)
+# ARP( Address Resolution Protocol)
 
 It is used to convert ip address to data-link layer address ( usually 48-bit MAC address )
 
 
-**How ARP works**
+### How ARP works
 * ARP send ethernet frame called - ARP request broadcast
 ```yaml
 Frame:
@@ -147,7 +147,7 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 ```
 
 ---
-### ICMP ( Internet Control Message Protocol )
+# ICMP ( Internet Control Message Protocol )
 
 - It is usually part of internet layer of (TCP/IP) stack
 - ICMP message is encapsulated in IP datagram
@@ -192,7 +192,7 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 
 
 ---
-### Ping
+# Ping
 
 - Sends : ICMP echo request message
 <pre>
@@ -220,7 +220,7 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 | Data           | Variable    | Optional data sent with the request                     |
 
 ---
-## traceroute
+# traceroute
 
 - traceroute lets us to see the route that ip address follow from src to dst
 - uses ICMP && TTL field in the IP datagram
