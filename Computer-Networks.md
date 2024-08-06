@@ -260,4 +260,5 @@ traceroute to example.com (93.184.216.34), 30 hops max, 60 byte packets
   - Traceroute records the round-trip time for each hop along the path to the destination. It typically sends three packets per TTL value, showing the average time taken for each hop.
   - The output shows a list of routers (hops) the packet traverses, along with the time it takes for each hop.
 
-  
+---
+
