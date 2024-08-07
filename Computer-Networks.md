@@ -392,6 +392,64 @@ stateDiagram
 - ACK
  - client send ACK for server FIN by incrementing server FIN ISN
 
+### MSS ( Maximum Segment Size )
+
+- largest chunk of data that TCP will send to the other end. 
+- most of the cases it is set to 1024 bytes ( one should verify what is MSS default value on the system?)
+- The resulting IP datagram is 40 bytes larger( 20 bytes for tcp header + 20 bytes for ip header )
+- MSS option only appears in SYN segment
+- even though host announces MSS, it is OK to send segements with less than MSS
+
+### TIME_WAIT 
+Also known as the "2MSL wait state" is a crucial part of the TCP connection termination process. Here's a detailed explanation:
+
+**Definition and Purpose**\
+TIME_WAIT: This is the state that a TCP connection enters after it has been closed by the initiating party (the one who sends the first FIN packet). The purpose of the TIME_WAIT state is to ensure that any delayed packets in the network are properly handled before the connection is fully closed.
+
+**Key Functions**
+**Reliability**: Ensures that any delayed or duplicate packets from an old connection are not mistaken for a new connection. By waiting for a duration of twice the maximum segment lifetime (2MSL), TCP ensures that all segments from the previous connection are either received and acknowledged or discarded by the network.
+
+**Acknowledgment of the FIN Packet**: Ensures that the final acknowledgment (ACK) of the connection termination is successfully received by the other party. If the final ACK is lost, the other party will resend its FIN packet, which will be correctly acknowledged within the TIME_WAIT period.
+
+**Duration**\
+2MSL (Maximum Segment Lifetime): The duration of the TIME_WAIT state is typically set to twice the maximum segment lifetime. MSL is the maximum amount of time that any segment (packet) can exist in the network before being discarded. The exact time value for MSL can vary, but a common setting is 2 minutes, resulting in a TIME_WAIT duration of 4 minutes.
+Transition to TIME_WAIT
+A TCP connection enters the TIME_WAIT state after the following sequence of events:
+
+* One party (let's call it Host A) sends a FIN packet to initiate the termination of the connection.
+* The other party (Host B) responds with an ACK packet, and then sends its own FIN packet to confirm the termination.
+* Host A sends a final ACK packet in response to Host B's FIN packet.
+* Host A then enters the TIME_WAIT state and waits for 2MSL to ensure all packets related to the connection are handled.\
+**Why is TIME_WAIT Important?**\
+Prevents old duplicate segments: By ensuring the network has time to clear out any duplicate packets from an old connection, the TIME_WAIT state prevents these packets from being misinterpreted as part of a new connection.
+
+Proper Connection Teardown: Guarantees that the connection termination process is fully completed, avoiding potential issues with prematurely reusing the same port numbers for new connections.
+
+**Example Scenario**
+Consider a client-server interaction:
+
+The client (Host A) sends a FIN packet to the server (Host B).
+The server responds with an ACK and then sends a FIN packet.
+The client sends a final ACK and enters the TIME_WAIT state.
+During the TIME_WAIT period, if any delayed packets arrive at the client, they are properly handled and not confused with new connection attempts.\
+In summary, the TIME_WAIT state is a safeguard in the TCP protocol to ensure that connections are reliably and cleanly terminated, preventing issues that could arise from delayed or duplicated packets in the network.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
