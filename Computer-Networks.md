@@ -436,6 +436,15 @@ In summary, the TIME_WAIT state is a safeguard in the TCP protocol to ensure tha
 
 
 
+# DNS 
+
+- Domain Name Service
+- works on UDP, port 53
+
+### How does dns work at host?
+
+![dns_at_host](https://github.com/user-attachments/assets/789f9898-45e2-43c9-9e1b-87e525922c9d)
+
 
 
 
