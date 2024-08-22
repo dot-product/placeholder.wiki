@@ -192,7 +192,8 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 
 
 ---
-# Ping
+# Important N/W tools
+## Ping
 
 - Sends : ICMP echo request message
 <pre>
@@ -220,7 +221,7 @@ _gateway                 ether   64:fb:92:77:e5:27   C                     wlp0s
 | Data           | Variable    | Optional data sent with the request                     |
 
 ---
-# traceroute
+## traceroute
 
 - traceroute lets us to see the route that ip address follow from src to dst
 - uses ICMP && TTL field in the IP datagram
