@@ -1,0 +1,48 @@
+```
+these 28 derivations will be built:
+  /nix/store/sixwr4fh9zb1zxq0nvha118hnyhdkc6c-unit-script-docker-prune-start.drv
+  /nix/store/0p9pv87vfy68s1jqnv5cg68w3bqyhgmw-unit-docker-prune.service.drv
+  /nix/store/0rq13daz2p734lbswjdib16f4j9y32va-system-shutdown.drv
+  /nix/store/wsh6j15pjy191lyncahpb7xlx5pvclll-nixos.conf.drv
+  /nix/store/0x3f39s42gv4sd5mmfnhqwnr9q7adf72-X-Restart-Triggers-systemd-modules-load.drv
+  /nix/store/n72xccaajfhqgscwcwzd0h7s9j5w940d-python3-3.12.9-env.drv
+  /nix/store/3b9aw8lbwj4dhqbxsxdfjh6jhv3f4lp9-system-path.drv
+  /nix/store/1035prgg15wjq0sz3ks7y5k5iklnksbf-X-Restart-Triggers-polkit.drv
+  /nix/store/27py7mw7ilhdrgzy64915nyf5wy9pxql-user-generators.drv
+  /nix/store/69hr2y0y805s5ml22bgyy7c54cq5rmdx-unit-docker.socket.drv
+  /nix/store/cxjcimms2kxx6c3gfbphh5354220j2xk-daemon.json.drv
+  /nix/store/6n6yif62zskp5x51g7y56q874fas6x6j-unit-docker.service.drv
+  /nix/store/zjzknpqrj4dbsisqlwfgv54gn9yn2ifh-dbus-1.drv
+  /nix/store/4ha6kfpmxw9rx0f2gq49r258h52rm8ca-X-Restart-Triggers-dbus.drv
+  /nix/store/b55wxhw2qfjnn7v67v4fwl0lqrxybbv7-unit-dbus.service.drv
+  /nix/store/lmy3sidl0ad4sfjmw3sv5hz1djdckni0-unit-systemd-modules-load.service.drv
+  /nix/store/m6jxkd7i4yshcgjzd1f4c6670nakwmy1-unit-accounts-daemon.service.drv
+  /nix/store/wn2b0x6gggbld1i0d68l58a47b4ppn4y-unit-polkit.service.drv
+  /nix/store/fmf3bg2z1mp3fmj8bj0yz89acp29s2dv-etc-sysctl.d-60-nixos.conf.drv
+  /nix/store/jxqjq0yahipf706ds50rgr2b5r7jjv4d-X-Restart-Triggers-systemd-sysctl.drv
+  /nix/store/zj5py5vn5rc705x3iac5ilq1dc5am6sf-unit-systemd-sysctl.service.drv
+  /nix/store/cd6kzv7flcqzny8rwy6y82agfk4q2bg0-system-units.drv
+  /nix/store/h5mfdamg08rd5a5f7akdyijb9rl04ass-system-generators.drv
+  /nix/store/j7yn4w6jlyl142p11nw9pc8ij722qprx-unit-dbus.service.drv
+  /nix/store/ysa345l79xpnv334yzk1gva088144y5x-user-units.drv
+  /nix/store/3ma8dyiy6ibpyxqbqn95w47v50yyxpvf-etc.drv
+  /nix/store/8jc3m694655g5z2mi8j7xhnxgqy3y1ic-users-groups.json.drv
+  /nix/store/ikibqsaqykagy83jqhcb9w9kk23dxbip-nixos-system-nixos-25.05.20250303.ba487db.drv
+these 16 paths will be fetched (109.51 MiB download, 505.43 MiB unpacked):
+  /nix/store/8jmbffc3110kjqi7rhh3la1wcxxablsx-docker-27.5.1
+  /nix/store/5yjjmk0g0c4j2h0v26ncdyl78f2d9f0s-docker-buildx-0.20.1
+  /nix/store/422pd0kixckiqpxrq6v2c7h53z0vgxsg-docker-compose-2.33.1
+  /nix/store/br3y4gl68a3c2n6za2c1ryx5g86756ql-docker-containerd-27.5.1
+  /nix/store/apar8b3r25iq52nyvkkjmjsvakv4d9g3-docker-init-27.5.1
+  /nix/store/3nw3bvnv4g6ywyl5jxb49qq97ggyn0y9-docker-plugins
+  /nix/store/bang6aschx7qq30mk8hjjlszppswmwdn-docker-runc-27.5.1
+  /nix/store/79k782rs3nnlp5avcss423ahqkyqrf0l-fuse-overlayfs-1.14
+  /nix/store/yypy3afl17q0dl1l76hlfd19gc0hqasi-git-minimal-2.48.1
+  /nix/store/bsa64w792v82bx2nanmygc4fg690f4a0-jq-1.7.1-dev
+  /nix/store/xgsc9ky8482dz3z3r4wmms50ramx8nan-libslirp-4.8.0
+  /nix/store/f8m3mw6lx98dbx103xymqzhxm2mgli6h-moby-27.5.1
+  /nix/store/61hc54d91pfixz7mzkgxkz5688p4ir3n-python3.12-pip-24.0
+  /nix/store/22dx7n701qgicl48qhyp8z6vcz4dd73k-python3.12-pip-24.0-man
+  /nix/store/jdms4vky4mlm3rxkc4mghf1n7xm6ab89-rootlesskit-2.3.1
+  /nix/store/k31087307rggl9cqp84vkfbq03b7a1gb-slirp4netns-1.3.2
+```
